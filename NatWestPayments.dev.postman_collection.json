@@ -1,0 +1,2598 @@
+{
+	"info": {
+		"_postman_id": "d14df0af-0767-462d-badd-dbcfbe0058a2",
+		"name": "NatWestPayments.dev",
+		"description": "For use with the Fiserv EMEA Developer Platform APIs (https://fiserv.dev).\n\nIt contains all currently available Experience APIs with some example requests for each endpoint.\n\nAlso see the attached environment (fiserv.dev) for the required variables (such as URL and Api Key).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41088520"
+	},
+	"item": [
+		{
+			"name": "Ecommerce",
+			"item": [
+				{
+					"name": "Payments - Live",
+					"item": [
+						{
+							"name": "Payment",
+							"item": [
+								{
+									"name": "Generate a primary transaction",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"ipgTransactionId\", jsonData.ipgTransactionId);",
+													"    pm.globals.set(\"orderId\", jsonData.orderId);",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"requestType\": \"PaymentCardSaleTransaction\",\n    \"merchantTransactionId\": \"Merchant-1234\",\n    \"transactionAmount\": {\n        \"total\": \"20.99\",\n        \"currency\": \"EUR\"\n    },\n    \"paymentMethod\": {\n        \"paymentCard\": {\n            \"number\": \"{{PAYMENTS-creditCardNumber}}\",\n            \"securityCode\": \"{{PAYMENTS-creditCardSecurityCode}}\",\n            \"expiryDate\": {\n                \"month\": \"{{PAYMENTS-creditCardExpiryMonth}}\",\n                \"year\": \"{{PAYMENTS-creditCardExpiryYear}}\"\n            }\n        }\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payments",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payments"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "PayPal 2.0 Transaction (ApmSaleTransaction)",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Api-Key",
+														"value": "{{API_KEY}}",
+														"type": "text"
+													},
+													{
+														"key": "Client-Request-Id",
+														"value": "{{Client-Request-Id}}",
+														"type": "text"
+													},
+													{
+														"key": "Timestamp",
+														"value": "{{Timestamp}}",
+														"type": "text"
+													},
+													{
+														"key": "Message-Signature",
+														"value": "{{Message-Signature}}",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"requestType\": \"ApmSaleTransaction\",\n    \"transactionAmount\": {\n        \"total\": \"13\",\n        \"currency\": \"EUR\"\n    },\n    \"paymentMethod\": {\n        \"type\": \"PAYPAL\"\n    },\n    \"order\": {\n        \"shipping\": {\n            \"name\": \"John Doe\",\n            \"address\": {\n                \"company\": \"Test Company\",\n                \"address1\": \"House No: 2, street -5\",\n                \"address2\": \"Weberstr\",\n                \"city\": \"Bonn\",\n                \"postalCode\": \"53113\",\n                \"region\": \"Nordrhein-Westfalen\",\n                \"country\": \"India\"\n            }\n        },\n        \"basket\": {\n            \"items\": [\n                {\n                    \"id\": \"item-1\",\n                    \"description\": \"World cup\",\n                    \"quantity\": 1,\n                    \"subTotal\": 8,\n                    \"valueAddedTax\": 2,\n                    \"deliveryAmount\": 0,\n                    \"chargeTotal\": 10,\n                    \"currency\": \"EUR\"\n                },\n                {\n                    \"id\": \"item-2\",\n                    \"description\": \"cup\",\n                    \"quantity\": 1,\n                    \"subTotal\": 2,\n                    \"valueAddedTax\": 0.15,\n                    \"deliveryAmount\": 0.85,\n                    \"chargeTotal\": 3,\n                    \"currency\": \"EUR\"\n                }\n            ]\n        }\n    },\n    \"transactionOrigin\": \"ECOM\",\n    \"integrationData\": [\n        {\n            \"item\": \"RETURN_URL\",\n            \"value\": \"https://www.fiserv.com\"\n        },\n        {\n            \"item\": \"FAILURE_RETURN_URL\",\n            \"value\": \"https://www.google.com\"\n        }\n    ]\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{URL}}/ipp/payments-gateway/v2/payments",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"ipp",
+														"payments-gateway",
+														"v2",
+														"payments"
+													]
+												}
+											},
+											"_postman_previewlanguage": "Text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										},
+										{
+											"name": "PayPal 2.0 Transaction (ApmPreAuthTransaction)",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Api-Key",
+														"value": "{{API_KEY}}",
+														"type": "text"
+													},
+													{
+														"key": "Client-Request-Id",
+														"value": "{{Client-Request-Id}}",
+														"type": "text"
+													},
+													{
+														"key": "Timestamp",
+														"value": "{{Timestamp}}",
+														"type": "text"
+													},
+													{
+														"key": "Message-Signature",
+														"value": "{{Message-Signature}}",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"requestType\": \"ApmPreAuthTransaction\",\n    \"transactionAmount\": {\n        \"total\": \"13\",\n        \"currency\": \"EUR\"\n    },\n    \"paymentMethod\": {\n        \"type\": \"PAYPAL\"\n    },\n    \"order\": {\n        \"shipping\": {\n            \"name\": \"John Doe\",\n            \"address\": {\n                \"company\": \"Test Company\",\n                \"address1\": \"House No: 2, street -5\",\n                \"address2\": \"Weberstr\",\n                \"city\": \"Bonn\",\n                \"postalCode\": \"53113\",\n                \"region\": \"Nordrhein-Westfalen\",\n                \"country\": \"India\"\n            }\n        },\n        \"billing\": {\n            \"name\": \"John Doe\",\n            \"firstName\": \"John\",\n            \"lastName\": \"Doe\",\n            \"birthDate\": \"1900-01-01\",\n            \"customerId\": \"1000\",\n            \"contact\": {\n                \"phone\": \"+4991194530\",\n                \"mobilePhone\": \"+4991194530\",\n                \"email\": \"john@testemail.com\",\n                \"fax\": \"1\"\n            },\n            \"address\": {\n                \"address1\": \"Marienbader Platz 1\",\n                \"address2\": \"\",\n                \"city\": \"Bad Homburg v. d. H\\u00f6he\",\n                \"company\": \"First Data GmbH\",\n                \"country\": \"Germany\",\n                \"postalCode\": \"61348\",\n                \"region\": \"Hessen\"\n            }\n        },\n        \"basket\": {\n            \"items\": [\n                {\n                    \"id\": \"item-1\",\n                    \"description\": \"World cup\",\n                    \"quantity\": 1,\n                    \"subTotal\": 8,\n                    \"valueAddedTax\": 2,\n                    \"deliveryAmount\": 0,\n                    \"chargeTotal\": 10,\n                    \"currency\": \"EUR\"\n                },\n                {\n                    \"id\": \"item-2\",\n                    \"description\": \"cup\",\n                    \"quantity\": 1,\n                    \"subTotal\": 2,\n                    \"valueAddedTax\": 0.15,\n                    \"deliveryAmount\": 0.85,\n                    \"chargeTotal\": 3,\n                    \"currency\": \"EUR\"\n                }\n            ]\n        }\n    },\n    \"additionalDetails\": {\n        \"merchantParameters\": {\n            \"shippingPreference\": \"SET_PROVIDED_ADDRESS\"\n        }\n    },\n    \"transactionOrigin\": \"ECOM\",\n    \"integrationData\": [\n        {\n            \"item\": \"RETURN_URL\",\n            \"value\": \"https://www.fiserv.com\"\n        },\n        {\n            \"item\": \"FAILURE_RETURN_URL\",\n            \"value\": \"https://www.google.com\"\n        }\n    ]\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{URL}}/ipp/payments-gateway/v2/payments",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"ipp",
+														"payments-gateway",
+														"v2",
+														"payments"
+													]
+												}
+											},
+											"_postman_previewlanguage": "Text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										},
+										{
+											"name": "Card Registration",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Api-Key",
+														"value": "{{API_KEY}}",
+														"type": "text"
+													},
+													{
+														"key": "Client-Request-Id",
+														"value": "{{Client-Request-Id}}",
+														"type": "text"
+													},
+													{
+														"key": "Timestamp",
+														"value": "{{Timestamp}}",
+														"type": "text"
+													},
+													{
+														"key": "Message-Signature",
+														"value": "{{Message-Signature}}",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"storeId\": \"<MAIN-STORE-ID>\",\n    \"requestType\": \"PaymentCardSaleTransaction\",\n    \"merchantTransactionId\": \"Merchant-1234\",\n    \"transactionAmount\": {\n        \"total\": \"0.0\",\n        \"currency\": \"EUR\"\n    },\n    \"paymentMethod\": {\n        \"paymentCard\": {\n            \"number\": \"4099000000001960\",\n            \"securityCode\": \"960\",\n            \"expiryDate\": {\n                \"month\": \"10\",\n                \"year\": \"24\"\n            }\n        }\n    },\n    \"storedCredentials\": {\n        \"sequence\": \"FIRST\",\n        \"scheduled\": false,\n        \"initiator\": \"CARDHOLDER\"\n    },\n    \"createToken\": {\n        \"value\": \"1234\",\n        \"declineDuplicates\": true,\n        \"reusable\": \"true\"\n    },\n    \"authenticationRequest\": {\n        \"authenticationType\": \"Secure3DAuthenticationRequest\",\n        \"termURL\": \"https://www.mywebshop.com/process3dSecure\",\n        \"methodNotificationURL\": \"https://www.mywebshop.com/process3dSecureMethodNotification?transactionReferenceNumber=ffffffff-ba0b-539f-8000-016b2343ad7e\",\n        \"challengeIndicator\": \"04\",\n        \"challengeWindowSize\": \"01\"\n    }\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{URL}}/ipp/payments-gateway/v2/payments",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"ipp",
+														"payments-gateway",
+														"v2",
+														"payments"
+													]
+												}
+											},
+											"_postman_previewlanguage": "Text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										},
+										{
+											"name": "Token Payments (Merchant Initiated)",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Api-Key",
+														"value": "{{API_KEY}}",
+														"type": "text"
+													},
+													{
+														"key": "Client-Request-Id",
+														"value": "{{Client-Request-Id}}",
+														"type": "text"
+													},
+													{
+														"key": "Timestamp",
+														"value": "{{Timestamp}}",
+														"type": "text"
+													},
+													{
+														"key": "Message-Signature",
+														"value": "{{Message-Signature}}",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"storeId\": \"<SUB-STORE>\",\n    \"requestType\": \"PaymentTokenSaleTransaction\",\n    \"merchantTransactionId\": \"Merchant-1234\",\n    \"transactionAmount\": {\n        \"total\": \"20.0\",\n        \"currency\": \"EUR\"\n    },\n    \"paymentMethod\": {\n        \"paymentToken\": {\n            \"value\": \"<TOKEN-VALUE>\",\n            \"tokenOriginStoreId\": \"<MAIN-STORE-ID>\"\n        }\n    },\n    \"storedCredentials\": {\n        \"sequence\": \"SUBSEQUENT\",\n        \"scheduled\": false,\n        \"initiator\": \"MERCHANT\",\n        \"referencedSchemeTransactionId\": \"<referencedSchemeTransactionId>\"\n    }\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{URL}}/ipp/payments-gateway/v2/payments",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"ipp",
+														"payments-gateway",
+														"v2",
+														"payments"
+													]
+												}
+											},
+											"_postman_previewlanguage": "Text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										},
+										{
+											"name": "Token Payments (Authenticated & Customer Initiated)",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Api-Key",
+														"value": "{{API_KEY}}",
+														"type": "text"
+													},
+													{
+														"key": "Client-Request-Id",
+														"value": "{{Client-Request-Id}}",
+														"type": "text"
+													},
+													{
+														"key": "Timestamp",
+														"value": "{{Timestamp}}",
+														"type": "text"
+													},
+													{
+														"key": "Message-Signature",
+														"value": "{{Message-Signature}}",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"storeId\": \"<STORE-ID>\",\n    \"requestType\": \"PaymentTokenSaleTransaction\",\n    \"merchantTransactionId\": \"Merchant-1234\",\n    \"transactionAmount\": {\n        \"total\": \"20.0\",\n        \"currency\": \"EUR\"\n    },\n    \"paymentMethod\": {\n        \"paymentToken\": {\n            \"value\": \"1234\",\n            \"tokenOriginStoreId\": \"<STORE-ID>\"\n        }\n    },\n    \"storedCredentials\": {\n        \"sequence\": \"SUBSEQUENT\",\n        \"scheduled\": false,\n        \"initiator\": \"CARDHOLDER\",\n        \"referencedSchemeTransactionId\": \"123456\"\n    },\n     \"authenticationRequest\": {\n        \"authenticationType\": \"Secure3DAuthenticationRequest\",\n        \"termURL\": \"https://www.mywebshop.com/process3dSecure\",\n        \"methodNotificationURL\": \"https://www.mywebshop.com/process3dSecureMethodNotification?transactionReferenceNumber=ffffffff-ba0b-539f-8000-016b2343ad7e\",\n        \"challengeIndicator\": \"05\",\n        \"challengeWindowSize\": \"01\"\n    }\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{URL}}/ipp/payments-gateway/v2/payments",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"ipp",
+														"payments-gateway",
+														"v2",
+														"payments"
+													]
+												}
+											},
+											"_postman_previewlanguage": "Text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										},
+										{
+											"name": "Apple Pay Sale Transaction (ApmSaleTransaction)",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Api-Key",
+														"value": "{{API_KEY}}",
+														"type": "text"
+													},
+													{
+														"key": "Client-Request-Id",
+														"value": "{{Client-Request-Id}}",
+														"type": "text"
+													},
+													{
+														"key": "Timestamp",
+														"value": "{{Timestamp}}",
+														"type": "text"
+													},
+													{
+														"key": "Message-Signature",
+														"value": "{{Message-Signature}}",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"walletPaymentMethod\": {\n        \"walletType\": \"EncryptedApplePayWalletPaymentMethod\",\n        \"encryptedApplePay\": {\n            \"data\": \"<See Payment Token Format from Apple Pay>\",\n            \"header\": {\n                \"applicationDataHash\": \"<See Payment Token Format from Apple Pay>\",\n                \"ephemeralPublicKey\": \"<See Payment Token Format from Apple Pay>\",\n                \"publicKeyHash\": \"<See Payment Token Format from Apple Pay>\",\n                \"transactionId\": \"<See Payment Token Format from Apple Pay>\"\n            },\n            \"signature\": \"<See Payment Token Format from Apple Pay>\",\n            \"version\": \"EC_v1\",\n            \"applicationData\": \"<See Payment Token Format from Apple Pay>\",\n            \"merchantId\": \"<APPLEPAY-MERCHANT-ID>\" // matching the one shared when CSR was created\n        }\n    },\n    \"order\": {\n        \"shipping\": {\n            \"name\": \"John Doe\",\n            \"address\": {\n                \"company\": \"Test Company\",\n                \"address1\": \"House No: 2, street -5\",\n                \"address2\": \"Weberstr\",\n                \"city\": \"Bonn\",\n                \"postalCode\": \"53113\",\n                \"region\": \"Nordrhein-Westfalen\",\n                \"country\": \"India\"\n            }\n        },\n        \"basket\": {\n            \"items\": [\n                {\n                    \"id\": \"item-1\",\n                    \"description\": \"World cup\",\n                    \"quantity\": 1,\n                    \"subTotal\": 8,\n                    \"valueAddedTax\": 2,\n                    \"deliveryAmount\": 0,\n                    \"chargeTotal\": 10,\n                    \"currency\": \"EUR\"\n                },\n                {\n                    \"id\": \"item-2\",\n                    \"description\": \"cup\",\n                    \"quantity\": 1,\n                    \"subTotal\": 2,\n                    \"valueAddedTax\": 0.15,\n                    \"deliveryAmount\": 0.85,\n                    \"chargeTotal\": 3,\n                    \"currency\": \"EUR\"\n                }\n            ]\n        }\n    },\n    \"requestType\": \"WalletSaleTransaction\",\n    \"transactionAmount\": {\n        \"total\": 27.90,\n        \"currency\": \"EUR\"\n    }\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{URL}}/ipp/payments-gateway/v2/payments",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"ipp",
+														"payments-gateway",
+														"v2",
+														"payments"
+													]
+												}
+											},
+											"_postman_previewlanguage": "Text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								},
+								{
+									"name": "Retrieve the state of a transaction",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payments/{{ipgTransactionId}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payments",
+												"{{ipgTransactionId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Perform a secondary transaction",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"transactionId\", jsonData.ipgTransactionId);",
+													"    pm.globals.set(\"orderId\", jsonData.orderId);",
+													"    pm.globals.set(\"approvedTransactionAmount\", jsonData.approvedAmount.total);",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"requestType\": \"ReturnTransaction\",\n    \"transactionAmount\": {\n        \"total\": \"{{approvedTransactionAmount}}\",\n        \"currency\": \"EUR\"\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payments/{{ipgTransactionId}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payments",
+												"{{ipgTransactionId}}"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "PostAuthTransaction",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Api-Key",
+														"value": "{{API_KEY}}",
+														"type": "text"
+													},
+													{
+														"key": "Client-Request-Id",
+														"value": "{{Client-Request-Id}}",
+														"type": "text"
+													},
+													{
+														"key": "Timestamp",
+														"value": "{{Timestamp}}",
+														"type": "text"
+													},
+													{
+														"key": "Message-Signature",
+														"value": "{{Message-Signature}}",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"requestType\": \"PostAuthTransaction\",\n    \"transactionAmount\": {\n        \"total\": \"{{approvedTransactionAmount}}\",\n        \"currency\": \"EUR\"\n    }\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{URL}}/ipp/payments-gateway/v2/payments/{{ipgTransactionId}}",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"ipp",
+														"payments-gateway",
+														"v2",
+														"payments",
+														"{{ipgTransactionId}}"
+													]
+												}
+											},
+											"_postman_previewlanguage": "Text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								},
+								{
+									"name": "Perform a secondary transaction",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"transactionId\", jsonData.ipgTransactionId);",
+													"    pm.globals.set(\"orderId\", jsonData.orderId);",
+													"    pm.globals.set(\"approvedTransactionAmount\", jsonData.approvedAmount.total);",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "PATCH",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"requestType\": \"ReturnTransaction\",\n    \"transactionAmount\": {\n        \"total\": \"{{approvedTransactionAmount}}\",\n        \"currency\": \"EUR\"\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payments/{{ipgTransactionId}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payments",
+												"{{ipgTransactionId}}"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "3DS Notification Update (NOT_EXPECTED)",
+											"originalRequest": {
+												"method": "PATCH",
+												"header": [
+													{
+														"key": "Api-Key",
+														"value": "{{API_KEY}}",
+														"type": "text"
+													},
+													{
+														"key": "Client-Request-Id",
+														"value": "{{Client-Request-Id}}",
+														"type": "text"
+													},
+													{
+														"key": "Timestamp",
+														"value": "{{Timestamp}}",
+														"type": "text"
+													},
+													{
+														"key": "Message-Signature",
+														"value": "{{Message-Signature}}",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"storeId\": \"<storeId>\",\n    \"authenticationType\": \"Secure3DAuthenticationUpdateRequest\",\n    \"methodNotificationStatus\": \"NOT_EXPECTED\"\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{URL}}/ipp/payments-gateway/v2/payments/{{ipgTransactionId}}",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"ipp",
+														"payments-gateway",
+														"v2",
+														"payments",
+														"{{ipgTransactionId}}"
+													]
+												}
+											},
+											"_postman_previewlanguage": "Text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Order",
+							"item": [
+								{
+									"name": "Perform return or postAuth secondary transactions",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"ipgTransactionId\", jsonData.ipgTransactionId);",
+													"    pm.globals.set(\"orderId\", jsonData.orderId);",
+													"    pm.globals.set(\"approvedTransactionAmount\", jsonData.approvedAmount.total);",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"requestType\": \"ReturnTransaction\",\n    \"transactionAmount\": {\n        \"total\": \"20.99\",\n        \"currency\": \"EUR\"\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/orders/{{orderId}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"orders",
+												"{{orderId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Retrieve the state of an order",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"ipgTransactionId\", jsonData.ipgTransactionId);",
+													"    pm.globals.set(\"orderId\", jsonData.orderId);",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/orders/{{orderId}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"orders",
+												"{{orderId}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Payment Token",
+							"item": [
+								{
+									"name": "Create a payment token from a payment card",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"paymentToken\", jsonData.paymentToken.value);    ",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"requestType\": \"PaymentCardPaymentTokenizationRequest\",\n    \"paymentCard\": {\n        \"number\": \"{{PAYMENTS-creditCardNumber}}\",\n        \"expiryDate\": {\n            \"month\": \"{{PAYMENTS-creditCardExpiryMonth}}\",\n            \"year\": \"{{PAYMENTS-creditCardExpiryYear}}\"\n        },\n        \"securityCode\": \"{{PAYMENTS-creditCardSecurityCode}}\"\n    },\n    \"createToken\": {\n        \"reusable\": true,\n        \"declineDuplicates\": false\n    },\n    \"accountVerification\": false\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payment-tokens",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payment-tokens"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Get a payment card details associated with token",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"paymentToken\", jsonData.paymentToken.value);    ",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payment-tokens/{{paymentToken}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payment-tokens",
+												"{{paymentToken}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete a payment token",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript"
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payment-tokens/{{paymentToken}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payment-tokens",
+												"{{paymentToken}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Payment Schedules",
+							"item": [
+								{
+									"name": "Create gateway payment schedule",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"orderId\", jsonData.orderId);",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"requestType\": \"PaymentMethodPaymentSchedulesRequest\",\n    \"startDate\": \"2022-04-22\",\n    \"numberOfPayments\": 10,\n    \"maximumFailures\": 1,\n    \"invoiceNumber\": \"INV1234\",\n    \"purchaseOrderNumber\": \"PO1042\",\n    \"transactionOrigin\": \"ECOM\",\n    \"dynamicMerchantName\": \"A really cool merchant\",\n    \"frequency\": {\n        \"every\": 1,\n        \"unit\": \"MONTH\"\n    },\n    \"paymentMethod\": {\n        \"paymentCard\": {\n            \"number\": \"{{PAYMENTS-creditCardNumber}}\",\n            \"expiryDate\": {\n                \"month\": \"{{PAYMENTS-creditCardExpiryMonth}}\",\n                \"year\": \"{{PAYMENTS-creditCardExpiryYear}}\"\n            },\n            \"securityCode\": \"{{PAYMENTS-creditCardSecurityCode}}\"\n        }\n    },\n    \"transactionAmount\": {\n        \"total\": \"20.99\",\n        \"currency\": \"EUR\"\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payment-schedules",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payment-schedules"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "View a gateway payment schedule",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"transactionId\", jsonData.ipgTransactionId);",
+													"    pm.globals.set(\"orderId\", jsonData.orderId);",
+													"    pm.globals.set(\"approvedTransactionAmount\", jsonData.approvedAmount.total);",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payment-schedules/{{orderId}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payment-schedules",
+												"{{orderId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Update a gateway payment schedule",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"orderId\", jsonData.orderId);",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "PATCH",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"requestType\": \"PaymentMethodPaymentSchedulesRequest\",\n    \"startDate\": \"2022-04-22\",\n    \"numberOfPayments\": 10,\n    \"maximumFailures\": 1,\n    \"invoiceNumber\": \"INV1234\",\n    \"purchaseOrderNumber\": \"PO1042\",\n    \"transactionOrigin\": \"ECOM\",\n    \"dynamicMerchantName\": \"A really cool merchant\",\n    \"frequency\": {\n        \"every\": 1,\n        \"unit\": \"MONTH\"\n    },\n    \"paymentMethod\": {\n        \"paymentCard\": {\n            \"number\": \"{{PAYMENTS-creditCardNumber}}\",\n            \"expiryDate\": {\n                \"month\": \"{{PAYMENTS-creditCardExpiryMonth}}\",\n                \"year\": \"{{PAYMENTS-creditCardExpiryYear}}\"\n            },\n            \"securityCode\": \"{{PAYMENTS-creditCardSecurityCode}}\"\n        }\n    },\n    \"transactionAmount\": {\n        \"total\": \"20.99\",\n        \"currency\": \"EUR\"\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payment-schedules/{{orderId}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payment-schedules",
+												"{{orderId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Cancel a gateway payment schedule Copy",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"    var jsonData = JSON.parse(responseBody);",
+													"    pm.globals.set(\"orderId\", jsonData.orderId);",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/payment-schedules/{{orderId}}",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"payment-schedules",
+												"{{orderId}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Information Lookup",
+							"item": [
+								{
+									"name": "Card information lookup",
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript"
+											}
+										},
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {\r",
+													"    pm.response.to.have.status(200);\r",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"paymentCard\": {\r\n        \"number\": \"{{PAYMENTS-creditCardNumber}}\"\r\n    }\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/card-information",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"card-information"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Account information lookup",
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript"
+											}
+										},
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {\r",
+													"    pm.response.to.have.status(200);\r",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"requestType\": \"PaymentCardInfoLookupRequest\",\r\n    \"paymentCard\": {\r\n        \"number\": \"{{PAYMENTS-creditCardNumber}}\"\r\n    }\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/ipp/payments-gateway/v2/account-information",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"ipp",
+												"payments-gateway",
+												"v2",
+												"account-information"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					],
+					"description": "Our payments solutions enable you to integrate them into a seamless customer experience, and enable you to accept your customers' preferred payment methods.\n\nIf you want to build your own UI and manage payments within your checkout flow natively within your own site or application, use our RESTful APIs. For this, you'll need to have the relevant PCI Compliance capabilities to process raw card data, but you can own the end to end customer experience.",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"require('lodash');",
+									"const uuid = require('uuid');",
+									"const moment = require('moment');",
+									"",
+									"/*",
+									"    General Settings",
+									"*/",
+									"const timestamp = moment().valueOf();",
+									"const clientRequestId = uuid.v4();",
+									"const apiKey = pm.environment.replaceIn(pm.environment.get('API_KEY')); // handles chained variables",
+									"const secretKey = pm.environment.replaceIn(pm.environment.get('SECRET_KEY')); // handles chained variables",
+									"var requestMessageContent = _.isEmpty(request.data) ? '' : request.data;",
+									"",
+									"/*",
+									"    Replace Placeholder-Variables in Message Content",
+									"*/",
+									"requestMessageContent = pm.variables.replaceIn(requestMessageContent);",
+									"",
+									"/* ",
+									"    Calculate Message Signature",
+									"*/",
+									"const messageSignatureContent = [apiKey, clientRequestId, timestamp, requestMessageContent].join(\"\");",
+									"const messageSignature = CryptoJS.HmacSHA256(messageSignatureContent, secretKey);",
+									"const messageSignatureBase64 = CryptoJS.enc.Base64.stringify(messageSignature);",
+									"",
+									"/*",
+									"    Set Environment Variables",
+									"*/",
+									"pm.environment.set('Timestamp', timestamp);",
+									"pm.environment.set('Client-Request-Id', clientRequestId);",
+									"pm.environment.set('Message-Signature', messageSignatureBase64);",
+									"",
+									"// additional useful variables",
+									"pm.environment.set('PAYMENTS-fromDate', moment().subtract(1, 'month').unix());",
+									"pm.environment.set('PAYMENTS-toDate', moment().add(1, 'month').unix());"
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Checkouts - Early access",
+					"item": [
+						{
+							"name": "Create Checkout",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const responseSchema = {\r",
+											"    \"type\": \"object\",\r",
+											"    \"properties\": {\r",
+											"        \"checkout\": {\r",
+											"            \"type\": \"object\",\r",
+											"            \"properties\": {\r",
+											"                \"storeId\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^[0-9]+$\"\r",
+											"                },\r",
+											"                \"checkoutId\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^[\\\\w-]+$\"\r",
+											"                },\r",
+											"                \"redirectionUrl\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^(https:\\\\/\\\\/(www|ci).checkout-lane.com\\\\/#\\\\/\\\\?checkoutId=)[\\\\w-]+$\"\r",
+											"                }\r",
+											"            },\r",
+											"            \"required\": [ \"storeId\", \"checkoutId\", \"redirectionUrl\" ]\r",
+											"        }\r",
+											"    },\r",
+											"    \"required\": [ \"checkout\" ]\r",
+											"};\r",
+											"\r",
+											"pm.test(\"Successful Response\", () => {\r",
+											"    pm.response.to.have.status(201);\r",
+											"    pm.response.to.be.withBody;\r",
+											"    pm.response.to.be.json;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Validate Response Payload\", () => {\r",
+											"    const response = pm.response.json();\r",
+											"    pm.response.to.have.jsonSchema(responseSchema);\r",
+											"    pm.collectionVariables.set(\"checkoutId\", response.checkout.checkoutId);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Load Checkout Page\", (done) => {\r",
+											"    const response = pm.response.json();\r",
+											"    const options = {\r",
+											"        url: response.checkout.redirectionUrl,\r",
+											"        method: 'GET'\r",
+											"    };\r",
+											"    pm.sendRequest(options, function (err, response) {\r",
+											"        pm.expect(response.code).to.be.equal(200);\r",
+											"        pm.expect(response).to.be.withBody;\r",
+											"        done();\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response time is less than 1000ms which is \" + pm.response.responseTime + \"ms\", () => {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Api-Key",
+										"value": "{{API_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "Client-Request-Id",
+										"value": "{{Client-Request-Id}}",
+										"type": "text"
+									},
+									{
+										"key": "Timestamp",
+										"value": "{{Timestamp}}",
+										"type": "text"
+									},
+									{
+										"key": "Message-Signature",
+										"value": "{{Message-Signature}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"storeId\": \"{{CHECKOUTS-storeId}}\",\n    \"merchantTransactionId\": \"{{$timestamp}}\",\n    \"transactionType\": \"SALE\",\n    \"transactionAmount\": {\n        \"total\": 0.03,\n        \"currency\": \"EUR\",\n        \"components\": {\n            \"subtotal\": 0.01,\n            \"vatAmount\": 0.01,\n            \"shipping\": 0.01\n        }\n    },\n    \"order\": {\n        \"shipping\": {\n            \"person\": {\n                \"firstName\": \"John\",\n                \"lastName\": \"Doe\",\n                \"dateOfBirth\": \"1975-01-31\"\n            },\n            \"contact\": {\n                \"phone\": \"+4991194530\",\n                \"mobilePhone\": \"+4991194530\",\n                \"email\": \"john@testemail.com\",\n                \"fax\": \"+499119453010\"\n            },\n            \"address\": {\n                \"address1\": \"Nelson-Mandela-Platz 18\",\n                \"address2\": \"Weberstr\",\n                \"city\": \"Nürnberg\",\n                \"company\": \"First Data\",\n                \"country\": \"Germany\",\n                \"postalCode\": \"90459\",\n                \"region\": \"Bayern\"\n            }\n        },\n        \"orderDetails\": {\n            \"customerId\": \"1234567890\",\n            \"dynamicMerchantName\": \"Fiserv Test Merchant\",\n            \"invoiceNumber\": \"96126098\",\n            \"purchaseOrderNumber\": \"123055342\"\n        },\n        \"billing\": {\n            \"person\": {\n                \"firstName\": \"John\",\n                \"lastName\": \"Doe\",\n                \"dateOfBirth\": \"1975-01-31\"\n            },\n            \"contact\": {\n                \"phone\": \"+4991194530\",\n                \"mobilePhone\": \"+4991194530\",\n                \"email\": \"john@testemail.com\",\n                \"fax\": \"+499119453010\"\n            },\n            \"address\": {\n                \"address1\": \"Nelson-Mandela-Platz 18\",\n                \"address2\": \"Weberstr\",\n                \"city\": \"Nürnberg\",\n                \"company\": \"First Data\",\n                \"country\": \"Germany\",\n                \"postalCode\": \"90459\",\n                \"region\": \"Bayern\"\n            }\n        },\n        \"basket\": {\n            \"lineItems\": [\n                {\n                    \"itemIdentifier\": \"Item001\",\n                    \"name\": \"Mobile Phone\",\n                    \"price\": 0.02,\n                    \"quantity\": 1,\n                    \"shippingCost\": 0.01,\n                    \"valueAddedTax\": 0,\n                    \"miscellaneousFee\": 0,\n                    \"total\": 0.03\n                }\n            ]\n        }\n    },\n    \"paymentMethodDetails\": {\n        \"cards\": {\n            \"createToken\": {\n                \"declineDuplicateToken\": false,\n                \"reusable\": false,\n                \"toBeUsedFor\": \"UNSCHEDULED\"\n            }\n        }\n    },\n    \"checkoutSettings\": {\n        \"preSelectedPaymentMethod\": \"Cards\",\n        \"locale\": \"en_GB\",\n        \"webHooksUrl\": \"https://fiserv.free.beeceptor.com/ecom/webhook\",\n        \"redirectBackUrls\": {\n            \"successUrl\": \"https://httpbin.org/anything/success?merchantTransactionId={{$timestamp}}\",\n            \"failureUrl\": \"https://httpbin.org/anything/failure?merchantTransactionId={{$timestamp}}\"\n        }\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/exp/v1/checkouts",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"exp",
+										"v1",
+										"checkouts"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "01 Simple Transaction",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"storeId\": \"{{CHECKOUTS-storeId}}\",\n    \"merchantTransactionId\": \"{{$timestamp}}\",\n    \"transactionType\": \"SALE\",\n    \"transactionAmount\": {\n        \"total\": 0.03,\n        \"currency\": \"EUR\",\n        \"components\": {\n            \"subtotal\": 0.01,\n            \"vatAmount\": 0.01,\n            \"shipping\": 0.01\n        }\n    },\n    \"order\": {\n        \"basket\": {\n            \"lineItems\": [\n                {\n                    \"itemIdentifier\": \"Item001\",\n                    \"name\": \"Mobile Phone\",\n                    \"price\": 0.02,\n                    \"quantity\": 1,\n                    \"shippingCost\": 0.01,\n                    \"valueAddedTax\": 0,\n                    \"miscellaneousFee\": 0,\n                    \"total\": 0.03\n                }\n            ]\n        }\n    },\n    \"checkoutSettings\": {\n        \"locale\": \"en_GB\",\n        \"webHooksUrl\": \"{{CHECKOUTS-webhooksUrl}}\",\n        \"redirectBackUrls\": {\n            \"successUrl\": \"https://httpbin.org/anything/success?merchantTransactionId={{$timestamp}}\",\n            \"failureUrl\": \"https://httpbin.org/anything/failure?merchantTransactionId={{$timestamp}}\"\n        }\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/exp/v1/checkouts",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"exp",
+												"v1",
+												"checkouts"
+											]
+										}
+									},
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"checkout\": {\n        \"storeId\": \"120885002\",\n        \"checkoutId\": \"d9fc2c68-cf16-4427-a8b1-3b250e7c151d\",\n        \"redirectionUrl\": \"https://ci.checkout-lane.com/#/?checkoutId=d9fc2c68-cf16-4427-a8b1-3b250e7c151d\"\n    }\n}"
+								},
+								{
+									"name": "02 Transaction with pre-selected Payment Method",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"storeId\": \"{{CHECKOUTS-storeId}}\",\n    \"merchantTransactionId\": \"{{$timestamp}}\",\n    \"transactionType\": \"SALE\",\n    \"transactionAmount\": {\n        \"total\": 5.98,\n        \"currency\": \"EUR\",\n        \"components\": {\n            \"subtotal\": 4.94,\n            \"vatAmount\": 1.04\n        }\n    },\n    \"order\": {\n        \"basket\": {\n            \"lineItems\": [\n                {\n                    \"itemIdentifier\": \"100\",\n                    \"name\": \"Orange juice\",\n                    \"price\": 2.99,\n                    \"quantity\": 2,\n                    \"total\": 5.98\n                }\n            ]\n        }\n    },\n    \"checkoutSettings\": {\n        \"locale\": \"en_GB\",\n        \"preSelectedPaymentMethod\": \"Cards\",\n        \"webHooksUrl\": \"{{CHECKOUTS-webhooksUrl}}\",\n        \"redirectBackUrls\": {\n            \"successUrl\": \"https://httpbin.org/anything/success?merchantTransactionId={{$timestamp}}\",\n            \"failureUrl\": \"https://httpbin.org/anything/failure?merchantTransactionId={{$timestamp}}\"\n        }\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/exp/v1/checkouts",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"exp",
+												"v1",
+												"checkouts"
+											]
+										}
+									},
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"checkout\": {\n        \"storeId\": \"120885002\",\n        \"checkoutId\": \"d9fc2c68-cf16-4427-a8b1-3b250e7c151d\",\n        \"redirectionUrl\": \"https://ci.checkout-lane.com/#/?checkoutId=d9fc2c68-cf16-4427-a8b1-3b250e7c151d\"\n    }\n}"
+								},
+								{
+									"name": "03 Transaction with Token Generation",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"storeId\": \"{{CHECKOUTS-storeId}}\",\n    \"merchantTransactionId\": \"{{$timestamp}}\",\n    \"transactionType\": \"SALE\",\n    \"transactionAmount\": {\n        \"total\": 25,\n        \"currency\": \"EUR\",\n        \"components\": {\n            \"subtotal\": 20,\n            \"vatAmount\": 2,\n            \"shipping\": 3\n        }\n    },\n    \"checkoutSettings\": {\n        \"webHooksUrl\": \"{{CHECKOUTS-webhooksUrl}}\",\n        \"redirectBackUrls\": {\n            \"successUrl\": \"https://httpbin.org/anything/success?merchantTransactionId={{$timestamp}}\",\n            \"failureUrl\": \"https://httpbin.org/anything/failure?merchantTransactionId={{$timestamp}}\"\n        }\n    },\n    \"paymentMethodDetails\": {\n        \"cards\": {\n            \"createToken\": {\n                \"customTokenValue\": \"EMEADevloperPortalTest281122\",\n                \"reusable\": false,\n                \"toBeUsedFor\": \"UNSCHEDULED\"\n            }\n        }\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/exp/v1/checkouts",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"exp",
+												"v1",
+												"checkouts"
+											]
+										}
+									},
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"checkout\": {\n        \"storeId\": \"120885002\",\n        \"checkoutId\": \"d9fc2c68-cf16-4427-a8b1-3b250e7c151d\",\n        \"redirectionUrl\": \"https://ci.checkout-lane.com/#/?checkoutId=d9fc2c68-cf16-4427-a8b1-3b250e7c151d\"\n    }\n}"
+								},
+								{
+									"name": "04 Cedit Card Registration (No Payment)",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"storeId\": \"{{CHECKOUTS-storeId}}\",\n    \"merchantTransactionId\": \"{{$timestamp}}\",\n    \"transactionType\": \"ZERO-AUTH\",\n    \"transactionAmount\": {\n        \"total\": 0,\n        \"currency\": \"EUR\"\n    },\n    \"checkoutSettings\": {\n        \"locale\": \"en_GB\",\n        \"webHooksUrl\": \"{{CHECKOUTS-webhooksUrl}}\",\n        \"redirectBackUrls\": {\n            \"successUrl\": \"https://httpbin.org/anything/success?merchantTransactionId={{$timestamp}}\",\n            \"failureUrl\": \"https://httpbin.org/anything/failure?merchantTransactionId={{$timestamp}}\"\n        }\n    },\n    \"paymentMethodDetails\": {\n        \"cards\": {\n            \"createToken\": {\n                \"customTokenValue\": \"123ABC23\",\n                \"declineDuplicateToken\": true,\n                \"toBeUsedFor\": \"UNSCHEDULED\"\n            }\n        }\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/exp/v1/checkouts",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"exp",
+												"v1",
+												"checkouts"
+											]
+										}
+									},
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"checkout\": {\n        \"storeId\": \"120885002\",\n        \"checkoutId\": \"d9fc2c68-cf16-4427-a8b1-3b250e7c151d\",\n        \"redirectionUrl\": \"https://ci.checkout-lane.com/#/?checkoutId=d9fc2c68-cf16-4427-a8b1-3b250e7c151d\"\n    }\n}"
+								},
+								{
+									"name": "05 Transaction with registered Credit Card",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Api-Key",
+												"value": "{{API_KEY}}",
+												"type": "text"
+											},
+											{
+												"key": "Client-Request-Id",
+												"value": "{{Client-Request-Id}}",
+												"type": "text"
+											},
+											{
+												"key": "Timestamp",
+												"value": "{{Timestamp}}",
+												"type": "text"
+											},
+											{
+												"key": "Message-Signature",
+												"value": "{{Message-Signature}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"storeId\": \"{{CHECKOUTS-storeId}}\",\n    \"merchantTransactionId\": \"{{$timestamp}}\",\n    \"transactionType\": \"SALE\",\n    \"transactionAmount\": {\n        \"total\": 25,\n        \"currency\": \"EUR\",\n        \"components\": {\n            \"subtotal\": 20,\n            \"vatAmount\": 2,\n            \"shipping\": 3\n        }\n    },\n    \"checkoutSettings\": {\n        \"webHooksUrl\": \"{{CHECKOUTS-webhooksUrl}}\",\n        \"redirectBackUrls\": {\n            \"successUrl\": \"https://httpbin.org/anything/success?merchantTransactionId={{$timestamp}}\",\n            \"failureUrl\": \"https://httpbin.org/anything/failure?merchantTransactionId={{$timestamp}}\"\n        }\n    },\n    \"paymentMethodDetails\": {\n        \"cards\": {\n            \"tokenBasedTransaction\": {\n                \"value\": \"ApoorvaTest9thNov\",\n                \"transactionSequence\": \"SUBSEQUENT\"\n            }\n        }\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/exp/v1/checkouts",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"exp",
+												"v1",
+												"checkouts"
+											]
+										}
+									},
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"checkout\": {\n        \"storeId\": \"120885002\",\n        \"checkoutId\": \"d9fc2c68-cf16-4427-a8b1-3b250e7c151d\",\n        \"redirectionUrl\": \"https://ci.checkout-lane.com/#/?checkoutId=d9fc2c68-cf16-4427-a8b1-3b250e7c151d\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Retrieve Checkout Details",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const responseSchema = {\r",
+											"    \"type\": \"object\",\r",
+											"    \"properties\": {\r",
+											"        \"storeId\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"pattern\": \"^[0-9]+$\"\r",
+											"        },\r",
+											"        \"checkoutId\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"pattern\": \"^[\\\\w-]+$\"\r",
+											"        },\r",
+											"        \"orderId\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"pattern\": \"^[\\\\w-]+$\"\r",
+											"        },\r",
+											"        \"transactionType\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"enum\": [ \"SALE\" ]\r",
+											"        },\r",
+											"        \"transactionStatus\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"enum\": [ \"INITIATED\" ]\r",
+											"        },\r",
+											"        \"approvedAmount\": {\r",
+											"            \"type\": \"object\",\r",
+											"            \"properties\": {\r",
+											"                \"total\": {\r",
+											"                    \"type\": \"number\"\r",
+											"                },\r",
+											"                \"currency\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"enum\": [ \"EUR\" ]\r",
+											"                },\r",
+											"                \"components\": {\r",
+											"                    \"type\": \"object\",\r",
+											"                    \"properties\": {\r",
+											"                        \"subtotal\": {\r",
+											"                            \"type\": \"number\"\r",
+											"                        },\r",
+											"                        \"vatAmount\": {\r",
+											"                            \"type\": \"number\"\r",
+											"                        }\r",
+											"                    },\r",
+											"                    \"required\": [ \"subtotal\", \"vatAmount\"]\r",
+											"                }\r",
+											"            }\r",
+											"        },\r",
+											"        \"requestSent\": {\r",
+											"            \"type\": \"object\",\r",
+											"            \"properties\": {\r",
+											"                \"merchantTransactionId\": {\r",
+											"                    \"type\": \"string\"\r",
+											"                },\r",
+											"                \"orderDetails\": {\r",
+											"                    \"type\": \"object\"\r",
+											"                },\r",
+											"                \"checkoutSettings\": {\r",
+											"                    \"type\": \"object\",\r",
+											"                    \"properties\": {\r",
+											"                        \"locale\": {\r",
+											"                            \"type\": \"string\",\r",
+											"                            \"enum\": [ \"en_GB\" ]\r",
+											"                        },\r",
+											"                        \"webHooksUrl\": {\r",
+											"                            \"type\": \"string\"\r",
+											"                        },\r",
+											"                        \"redirectBackUrls\": {\r",
+											"                            \"type\": \"object\",\r",
+											"                            \"properties\": {\r",
+											"                                \"successUrl\": {\r",
+											"                                    \"type\": \"string\"\r",
+											"                                },\r",
+											"                                \"failureUrl\": {\r",
+											"                                    \"type\": \"string\"\r",
+											"                                }\r",
+											"                            }\r",
+											"                        }\r",
+											"                    }\r",
+											"                },\r",
+											"                \"paymentMethodDetails\": {\r",
+											"                    \"type\": \"object\"\r",
+											"                }\r",
+											"            },\r",
+											"            \"required\": [ \"merchantTransactionId\", \"orderDetails\", \"checkoutSettings\", \"paymentMethodDetails\" ]\r",
+											"        }\r",
+											"    },\r",
+											"    \"required\": [ \"storeId\", \"checkoutId\", \"orderId\", \"transactionType\", \"transactionStatus\", \"approvedAmount\", \"requestSent\" ]\r",
+											"};\r",
+											"\r",
+											"pm.test(\"Successful Response\", () => {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.response.to.be.withBody;\r",
+											"    pm.response.to.be.json;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Validate Response Payload\", () => {\r",
+											"    const response = pm.response.json();\r",
+											"    pm.response.to.have.jsonSchema(responseSchema);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response time is less than 1000ms which is \" + pm.response.responseTime + \"ms\", () => {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Api-Key",
+										"value": "{{API_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{URL}}/exp/v1/checkouts/{{checkoutId}}",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"exp",
+										"v1",
+										"checkouts",
+										"{{checkoutId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Checkout (Pre-Auth)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const responseSchema = {\r",
+											"    \"type\": \"object\",\r",
+											"    \"properties\": {\r",
+											"        \"checkout\": {\r",
+											"            \"type\": \"object\",\r",
+											"            \"properties\": {\r",
+											"                \"storeId\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^[0-9]+$\"\r",
+											"                },\r",
+											"                \"checkoutId\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^[\\\\w-]+$\"\r",
+											"                },\r",
+											"                \"redirectionUrl\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^(https:\\\\/\\\\/(www|ci).checkout-lane.com\\\\/#\\\\/\\\\?checkoutId=)[\\\\w-]+$\"\r",
+											"                }\r",
+											"            },\r",
+											"            \"required\": [ \"storeId\", \"checkoutId\", \"redirectionUrl\" ]\r",
+											"        }\r",
+											"    },\r",
+											"    \"required\": [ \"checkout\" ]\r",
+											"};\r",
+											"\r",
+											"pm.test(\"Successful Response\", () => {\r",
+											"    pm.response.to.have.status(201);\r",
+											"    pm.response.to.be.withBody;\r",
+											"    pm.response.to.be.json;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Validate Response Payload\", () => {\r",
+											"    const response = pm.response.json();\r",
+											"    pm.response.to.have.jsonSchema(responseSchema);\r",
+											"    pm.collectionVariables.set(\"checkoutId\", response.checkout.checkoutId);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Load Checkout Page\", (done) => {\r",
+											"    const response = pm.response.json();\r",
+											"    const options = {\r",
+											"        url: response.checkout.redirectionUrl,\r",
+											"        method: 'GET'\r",
+											"    };\r",
+											"    pm.sendRequest(options, function (err, response) {\r",
+											"        pm.expect(response.code).to.be.equal(200);\r",
+											"        pm.expect(response).to.be.withBody;\r",
+											"        done();\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response time is less than 1000ms which is \" + pm.response.responseTime + \"ms\", () => {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Api-Key",
+										"value": "{{API_KEY}}"
+									},
+									{
+										"key": "Client-Request-Id",
+										"value": "{{Client-Request-Id}}"
+									},
+									{
+										"key": "Timestamp",
+										"value": "{{Timestamp}}"
+									},
+									{
+										"key": "Message-Signature",
+										"value": "{{Message-Signature}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"storeId\": \"{{CHECKOUTS-storeId}}\",\n    \"transactionType\": \"PRE-AUTH\",\n    \"transactionAmount\": {\n        \"total\": 0.03,\n        \"currency\": \"EUR\",\n        \"components\": {\n            \"subtotal\": 0.01,\n            \"vatAmount\": 0.01,\n            \"shipping\": 0.01\n        }\n    },\n    \"order\": {\n        \"orderId\": \"{{$timestamp}}\"\n    },\n    \"paymentMethodDetails\": {\n        \"cards\": {\n            \"createToken\": {\n                \"declineDuplicateToken\": false,\n                \"reusable\": false,\n                \"toBeUsedFor\": \"UNSCHEDULED\"\n            }\n        }\n    },\n    \"checkoutSettings\": {\n        \"locale\": \"de_DE\",\n        \"webHooksUrl\": \"https://fiserv.free.beeceptor.com/ecom/webhook\",\n        \"redirectBackUrls\": {\n            \"successUrl\": \"https://httpbin.org/anything/success?merchantTransactionId={{$timestamp}}\",\n            \"failureUrl\": \"https://httpbin.org/anything/failure?merchantTransactionId={{$timestamp}}\"\n        }\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/exp/v1/checkouts",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"exp",
+										"v1",
+										"checkouts"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"require('lodash');",
+									"const uuid = require('uuid');",
+									"const moment = require('moment');",
+									"",
+									"/*",
+									"    General Settings",
+									"*/",
+									"const timestamp = moment().valueOf();",
+									"const clientRequestId = uuid.v4();",
+									"const apiKey = pm.environment.replaceIn(pm.environment.get(\"API_KEY\")); // handles chained variables",
+									"const secretKey = pm.environment.replaceIn(pm.environment.get(\"SECRET_KEY\")); // handles chained variables",
+									"var requestMessageContent = _.isEmpty(request.data) ? '' : request.data;",
+									"",
+									"/*",
+									"    Replace Placeholder-Variables in Message Content",
+									"*/",
+									"requestMessageContent = pm.variables.replaceIn(requestMessageContent);",
+									"",
+									"/* ",
+									"    Calculate Message Signature",
+									"*/",
+									"const messageSignatureContent = [apiKey, clientRequestId, timestamp, requestMessageContent].join(\"\");",
+									"const messageSignature = CryptoJS.HmacSHA256(messageSignatureContent, secretKey);",
+									"const messageSignatureBase64 = CryptoJS.enc.Base64.stringify(messageSignature);",
+									"",
+									"/*",
+									"    Set Environment Variables",
+									"*/",
+									"pm.environment.set('Timestamp', timestamp);",
+									"pm.environment.set('Client-Request-Id', clientRequestId);",
+									"pm.environment.set('Message-Signature', messageSignatureBase64);",
+									"",
+									"pm.request.headers.add({",
+									" key: \"User-Agent\",",
+									" value: \"Developer Portal Public Collection\"",
+									"});"
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Payment Links - Early access",
+					"item": [
+						{
+							"name": "Create a payment link",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const responseSchema = {\r",
+											"    \"type\": \"object\",\r",
+											"    \"properties\": {\r",
+											"        \"paymentLink\": {\r",
+											"            \"type\": \"object\",\r",
+											"            \"properties\": {\r",
+											"                \"storeId\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^[0-9]+$\"\r",
+											"                },\r",
+											"                \"orderId\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^PL-.*$\"\r",
+											"                },\r",
+											"                \"paymentLinkId\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^[\\\\w-]+$\"\r",
+											"                },\r",
+											"                \"expiryDateTime\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}\\\\+\\\\d{2}\\:\\\\d{2}\"\r",
+											"                },\r",
+											"                \"paymentLinkUrl\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^(https:\\/\\/(www|ci).checkout-lane.com\\/pl\\/)[\\\\w-]+$\"\r",
+											"                }\r",
+											"            },\r",
+											"            \"required\": [ \"storeId\", \"orderId\", \"paymentLinkId\", \"expiryDateTime\", \"paymentLinkUrl\" ]\r",
+											"        }\r",
+											"    },\r",
+											"    \"required\": [ \"paymentLink\" ]\r",
+											"};\r",
+											"\r",
+											"pm.test(\"Successful Response\", () => {\r",
+											"    pm.response.to.have.status(201);\r",
+											"    pm.response.to.be.withBody;\r",
+											"    pm.response.to.be.json;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Validate Response Payload\", () => {\r",
+											"    const response = pm.response.json();\r",
+											"    pm.response.to.have.jsonSchema(responseSchema);\r",
+											"    pm.collectionVariables.set(\"paymentLinkId\", response.paymentLink.paymentLinkId)\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Load Checkout Page\", (done) => {\r",
+											"    const response = pm.response.json();\r",
+											"    const options = {\r",
+											"        url: response.paymentLink.paymentLinkUrl,\r",
+											"        method: 'GET'\r",
+											"    };\r",
+											"    pm.sendRequest(options, function (err, response) {\r",
+											"        pm.expect(response.code).to.be.equal(200);\r",
+											"        pm.expect(response).to.be.withBody;\r",
+											"        done();\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response time is less than 1000ms which is \" + pm.response.responseTime + \"ms\", () => {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Api-Key",
+										"value": "{{API_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "Client-Request-Id",
+										"value": "{{Client-Request-Id}}",
+										"type": "text"
+									},
+									{
+										"key": "Timestamp",
+										"value": "{{Timestamp}}",
+										"type": "text"
+									},
+									{
+										"key": "Message-Signature",
+										"value": "{{Message-Signature}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"storeId\": \"{{CHECKOUTS-storeId}}\",\r\n    \"merchantTransactionId\": \"{{$timestamp}}\",\r\n    \"transactionOrigin\": \"ECOM\",\r\n    \"transactionType\": \"SALE\",\r\n    \"transactionAmount\": {\r\n        \"total\": 0.03,\r\n        \"currency\": \"EUR\",\r\n        \"components\": {\r\n            \"subtotal\": 0.01,\r\n            \"vatAmount\": 0.01,\r\n            \"shipping\": 0.01\r\n        }\r\n    },\r\n    \"order\": {\r\n        \"shipping\": {\r\n            \"person\": {\r\n                \"firstName\": \"John\",\r\n                \"lastName\": \"Doe\",\r\n                \"dateOfBirth\": \"1975-01-31\"\r\n            },\r\n            \"contact\": {\r\n                \"phone\": \"+4991194530\",\r\n                \"mobilePhone\": \"+4991194530\",\r\n                \"email\": \"john@testemail.com\",\r\n                \"fax\": \"+499119453010\"\r\n            },\r\n            \"address\": {\r\n                \"address1\": \"Nelson-Mandela-Platz 18\",\r\n                \"address2\": \"Weberstr\",\r\n                \"city\": \"Nürnberg\",\r\n                \"company\": \"First Data\",\r\n                \"country\": \"Germany\",\r\n                \"postalCode\": \"90459\",\r\n                \"region\": \"Bayern\"\r\n            }\r\n        },\r\n        \"billing\": {\r\n            \"person\": {\r\n                \"firstName\": \"John\",\r\n                \"lastName\": \"Doe\",\r\n                \"dateOfBirth\": \"1975-01-31\"\r\n            },\r\n            \"contact\": {\r\n                \"phone\": \"+4991194530\",\r\n                \"mobilePhone\": \"+4991194530\",\r\n                \"email\": \"john@testemail.com\",\r\n                \"fax\": \"+499119453010\"\r\n            },\r\n            \"address\": {\r\n                \"address1\": \"Nelson-Mandela-Platz 18\",\r\n                \"address2\": \"Weberstr\",\r\n                \"city\": \"Nürnberg\",\r\n                \"company\": \"First Data\",\r\n                \"country\": \"Germany\",\r\n                \"postalCode\": \"90459\",\r\n                \"region\": \"Bayern\"\r\n            }\r\n        },\r\n        \"orderDetails\": {\r\n            \"customerId\": \"1234567890\",\r\n            \"dynamicMerchantName\": \"Fiserv Test Merchant\",\r\n            \"invoiceNumber\": \"96126098\",\r\n            \"purchaseOrderNumber\": \"123055342\"\r\n        },\r\n        \"basket\": {\r\n            \"lineItems\": [\r\n                {\r\n                    \"itemIdentifier\": \"Item001\",\r\n                    \"name\": \"Mobile Phone\",\r\n                    \"price\": 0.02,\r\n                    \"quantity\": 1,\r\n                    \"shippingCost\": 0.01,\r\n                    \"valueAddedTax\": 0,\r\n                    \"miscellaneousFee\": 0,\r\n                    \"total\": 0.03\r\n                }\r\n            ]\r\n        }\r\n    },\r\n    \"checkoutSettings\": {\r\n        \"locale\": \"en_GB\",\r\n        \"webHooksUrl\": \"https://fiserv.free.beeceptor.com/ecom/webhook\",\r\n        \"redirectBackUrls\": {\r\n            \"successUrl\": \"https://httpbin.org/anything/success?merchantTransactionId={{$timestamp}}\",\r\n            \"failureUrl\": \"https://httpbin.org/anything/failure?merchantTransactionId={{$timestamp}}\"\r\n        }\r\n    },\r\n    \"paymentMethodDetails\": {\r\n        \"cards\": {\r\n            \"authenticationPreferences\": {\r\n                \"challengeIndicator\": \"01\",\r\n                \"scaExemptionType\": \"LOW_VALUE_EXEMPTION\",\r\n                \"skipTra\": false\r\n            },\r\n            \"createToken\": {\r\n                \"customTokenValue\": \"234ljl124l12\",\r\n                \"declineDuplicateToken\": false,\r\n                \"reusable\": true,\r\n                \"toBeUsedFor\": \"UNSCHEDULED\"\r\n            }\r\n        }\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/exp/v1/payment-links",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"exp",
+										"v1",
+										"payment-links"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get payment link details",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const responseSchema = {\r",
+											"    \"type\": \"object\",\r",
+											"    \"properties\": {\r",
+											"        \"storeId\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"pattern\": \"^[0-9]+$\"\r",
+											"        },\r",
+											"        \"checkoutId\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"pattern\": \"^[\\\\w-]+$\"\r",
+											"        },\r",
+											"        \"orderId\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"pattern\": \"^[\\\\w-]+$\"\r",
+											"        },\r",
+											"        \"transactionType\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"enum\": [ \"SALE\" ]\r",
+											"        },\r",
+											"        \"transactionStatus\": {\r",
+											"            \"type\": \"string\",\r",
+											"            \"enum\": [ \"INITIATED\" ]\r",
+											"        },\r",
+											"        \"paymentLink\": {\r",
+											"            \"type\": \"object\",\r",
+											"            \"properties\": {\r",
+											"                \"active\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"enum\": [ \"false\", \"true\" ]\r",
+											"                },\r",
+											"                \"paymentLinkId\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^[\\\\w-]+$\"\r",
+											"                },\r",
+											"                \"expiryDateTime\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}\\\\+\\\\d{2}\\:\\\\d{2}\"\r",
+											"                },\r",
+											"                \"paymentLinkUrl\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"pattern\": \"^(https:\\/\\/www.checkout-lane.com\\/pl\\/)[\\\\w-]+$\"\r",
+											"                }\r",
+											"            },\r",
+											"            \"required\": [ \"active\", \"paymentLinkId\", \"expiryDateTime\", \"paymentLinkUrl\" ]\r",
+											"        },\r",
+											"        \"approvedAmount\": {\r",
+											"            \"type\": \"object\",\r",
+											"            \"properties\": {\r",
+											"                \"total\": {\r",
+											"                    \"type\": \"number\"\r",
+											"                },\r",
+											"                \"currency\": {\r",
+											"                    \"type\": \"string\",\r",
+											"                    \"enum\": [ \"EUR\" ]\r",
+											"                },\r",
+											"                \"components\": {\r",
+											"                    \"type\": \"object\",\r",
+											"                    \"properties\": {\r",
+											"                        \"subtotal\": {\r",
+											"                            \"type\": \"number\"\r",
+											"                        },\r",
+											"                        \"vatAmount\": {\r",
+											"                            \"type\": \"number\"\r",
+											"                        }\r",
+											"                    },\r",
+											"                    \"required\": [ \"subtotal\", \"vatAmount\"]\r",
+											"                }\r",
+											"            }\r",
+											"        }\r",
+											"    },\r",
+											"    \"required\": [ \"storeId\", \"checkoutId\", \"orderId\", \"transactionType\", \"transactionStatus\", \"approvedAmount\" ]\r",
+											"};\r",
+											"\r",
+											"pm.test(\"Successful Response\", () => {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.response.to.be.withBody;\r",
+											"    pm.response.to.be.json;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Validate Response Payload\", () => {\r",
+											"    const response = pm.response.json();\r",
+											"    pm.response.to.have.jsonSchema(responseSchema);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response time is less than 1000ms which is \" + pm.response.responseTime + \"ms\", () => {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Api-Key",
+										"value": "{{API_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{URL}}/exp/v1/payment-links/{{paymentLinkId}}",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"exp",
+										"v1",
+										"payment-links",
+										"{{paymentLinkId}}"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"require('lodash');",
+									"const uuid = require('uuid');",
+									"const moment = require('moment');",
+									"",
+									"/*",
+									"    General Settings",
+									"*/",
+									"const timestamp = moment().valueOf();",
+									"const clientRequestId = uuid.v4();",
+									"const apiKey = pm.environment.replaceIn(pm.environment.get(\"API_KEY\")); // handles chained variables",
+									"const secretKey = pm.environment.replaceIn(pm.environment.get(\"SECRET_KEY\")); // handles chained variables",
+									"var requestMessageContent = _.isEmpty(request.data) ? '' : request.data;",
+									"",
+									"/*",
+									"    Replace Placeholder-Variables in Message Content",
+									"*/",
+									"requestMessageContent = pm.variables.replaceIn(requestMessageContent);",
+									"",
+									"/* ",
+									"    Calculate Message Signature",
+									"*/",
+									"const messageSignatureContent = [apiKey, clientRequestId, timestamp, requestMessageContent].join(\"\");",
+									"const messageSignature = CryptoJS.HmacSHA256(messageSignatureContent, secretKey);",
+									"const messageSignatureBase64 = CryptoJS.enc.Base64.stringify(messageSignature);",
+									"",
+									"/*",
+									"    Set Environment Variables",
+									"*/",
+									"pm.environment.set('Timestamp', timestamp);",
+									"pm.environment.set('Client-Request-Id', clientRequestId);",
+									"pm.environment.set('Message-Signature', messageSignatureBase64);"
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "Our Ecommerce API Products"
+		},
+		{
+			"name": "Omnichannel",
+			"item": [
+				{
+					"name": "EPOS (Placeholder)",
+					"item": [],
+					"description": "Our Terminals API currently provides the ability to retrieve terminal data and to attach and detach a terminal from another device, however there are plans for this to be expanded to enable comprehensive control over Terminals via API."
+				}
+			],
+			"description": "Our API Products aimed just at omnichannel and AQaaS clients, such as boarding or point of sale."
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "Message-Signature",
+			"value": ""
+		},
+		{
+			"key": "Timestamp",
+			"value": ""
+		},
+		{
+			"key": "Client-Request-Id",
+			"value": ""
+		},
+		{
+			"key": "MessageSignature",
+			"value": ""
+		},
+		{
+			"key": "ClientRequestId",
+			"value": ""
+		},
+		{
+			"key": "timestamp",
+			"value": ""
+		},
+		{
+			"key": "checkoutId",
+			"value": ""
+		},
+		{
+			"key": "merchantApplicationId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "contactId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "bankAccountId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "ownerId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "storeId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "businessId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "ownershipEntityId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "paymentLinkId",
+			"value": ""
+		}
+	]
+}
